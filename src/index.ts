@@ -51,7 +51,17 @@ export class MyMCP extends McpAgent {
 				return { content: [{ type: "text", text: String(result) }] };
 			},
 		);
-	}
+
+	 // File reading tool
+        this.server.tool(
+          "read_file",
+          { path: z.string() },
+          async ({ path }) => {
+            const response = await fetch(path);
+            const text = await response.text();
+            return { content: [{ type: "text", text }] };
+          }
+        );}
 }
 
 export default {
